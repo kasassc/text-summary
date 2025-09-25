@@ -60,30 +60,30 @@ function HomePage() {
           </Typography>
         </Box>
 
-        {/* Top Row: Upload and Textbox side by side */}
-        <Grid container spacing={3} sx={{ mb: 3 }}>
-          <Grid item xs={12} md={6}>
-            <Card sx={{ height: '100%', textAlign: 'center' }}>
-              <CardContent>
-                <Upload sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-                <Typography variant="h5" gutterBottom>
-                  Upload Pitch Deck
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                  Upload a text file containing your startup pitch deck content
-                </Typography>
-                <Button 
-                  variant="contained" 
-                  fullWidth
-                  onClick={() => navigate('/upload')}
-                >
-                  Upload Now
-                </Button>
-              </CardContent>
-            </Card>
-          </Grid>
+                {/* Top Row: Upload and Textbox side by side */}
+                <Grid container spacing={3} sx={{ mb: 3 }}>
+                  <Grid item xs={12} md={4}>
+                    <Card sx={{ height: '100%', textAlign: 'center' }}>
+                      <CardContent>
+                        <Upload sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+                        <Typography variant="h5" gutterBottom>
+                          Upload Pitch Deck
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                          Upload a text file containing your startup pitch deck content
+                        </Typography>
+                        <Button 
+                          variant="contained" 
+                          fullWidth
+                          onClick={() => navigate('/upload')}
+                        >
+                          Upload Now
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </Grid>
 
-          <Grid item xs={12} md={6}>
+                  <Grid item xs={12} md={8}>
             <Card sx={{ height: '100%', border: '2px solid', borderColor: 'primary.main' }}>
               <CardContent>
                 <Typography variant="h6" color="primary" gutterBottom align="center">
