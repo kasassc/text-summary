@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS startup_pitch;
+USE startup_pitch;
+
+CREATE TABLE IF NOT EXISTS pitch_decks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    content TEXT NOT NULL,
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS qa_history (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    pitch_id INT NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    asked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (pitch_id) REFERENCES pitch_decks(id) ON DELETE CASCADE
+);
