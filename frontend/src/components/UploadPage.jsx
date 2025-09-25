@@ -20,7 +20,7 @@ import { uploadPitch } from '../api';
 function UploadPage() {
   const [file, setFile] = useState(null);
   const [textContent, setTextContent] = useState('');
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState(1); // Default to "Paste Text" tab
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -98,9 +98,12 @@ function UploadPage() {
             onChange={handleTabChange}
             centered
             sx={{ mb: 2 }}
+            variant="fullWidth"
+            indicatorColor="primary"
+            textColor="primary"
           >
-            <Tab label="Upload File" />
-            <Tab label="Paste Text" />
+            <Tab label="📁 Upload File" />
+            <Tab label="📝 Paste Text" />
           </Tabs>
           
           <Divider />
@@ -133,8 +136,11 @@ function UploadPage() {
           )}
           
           {activeTab === 1 && (
-            <Card sx={{ mt: 2 }}>
+            <Card sx={{ mt: 2, border: '2px solid', borderColor: 'primary.main' }}>
               <CardContent>
+                <Typography variant="h6" color="primary" gutterBottom>
+                  📝 Paste Your Pitch Deck Content
+                </Typography>
                 <TextField
                   fullWidth
                   multiline
@@ -144,6 +150,7 @@ function UploadPage() {
                   value={textContent}
                   onChange={(e) => setTextContent(e.target.value)}
                   sx={{ mb: 2 }}
+                  variant="outlined"
                 />
                 <Typography variant="caption" color="text.secondary">
                   Character count: {textContent.length}
