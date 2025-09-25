@@ -21,10 +21,10 @@ genai.configure(api_key=GEMINI_API_KEY)
 
 # MySQL config from environment variables
 DB_CONFIG = {
-    'host': os.getenv('DB_HOST', 'localhost'),
-    'user': os.getenv('DB_USER', 'root'),
-    'password': os.getenv('DB_PASSWORD', 'sathya@123'),
-    'database': os.getenv('DB_NAME', 'startup_pitch')
+    'host': os.getenv('MYSQL_HOST', 'localhost'),
+    'user': os.getenv('MYSQL_USER', 'root'),
+    'password': os.getenv('MYSQL_PASSWORD', 'sathya@123'),
+    'database': os.getenv('MYSQL_DB', 'caption_db')
 }
 
 def get_db_connection():

@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS startup_pitch;
-USE startup_pitch;
+CREATE DATABASE IF NOT EXISTS caption_db;
+USE caption_db;
 
 CREATE TABLE IF NOT EXISTS pitch_decks (
     id INT AUTO_INCREMENT PRIMARY KEY,
