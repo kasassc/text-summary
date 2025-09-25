@@ -1,5 +1,4 @@
 from flask import Flask, request, jsonify
-from flask_cors import CORS
 import mysql.connector
 from mysql.connector import Error
 
@@ -10,7 +9,14 @@ import traceback
 
 
 app = Flask(__name__)
-CORS(app)
+
+# Simple CORS headers
+@app.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
+    response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
+    return response
 
 # Load environment variables
 load_dotenv()
