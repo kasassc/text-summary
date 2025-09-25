@@ -92,7 +92,7 @@ function HomePage() {
                 <TextField
                   fullWidth
                   multiline
-                  rows={8}
+                  rows={12}
                   label="Paste your pitch deck content"
                   placeholder="Paste your startup pitch deck content here..."
                   value={textContent}
