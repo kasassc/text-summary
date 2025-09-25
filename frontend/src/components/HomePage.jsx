@@ -61,7 +61,7 @@ function HomePage() {
         </Box>
 
         <Grid container spacing={3}>
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <Upload sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -82,7 +82,7 @@ function HomePage() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <QuestionAnswer sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -103,7 +103,7 @@ function HomePage() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={3}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <History sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -123,6 +123,54 @@ function HomePage() {
               </CardContent>
             </Card>
           </Grid>
+
+          <Grid item xs={12} md={3}>
+            <Card sx={{ height: '100%', border: '2px solid', borderColor: 'primary.main' }}>
+              <CardContent>
+                <Typography variant="h6" color="primary" gutterBottom align="center">
+                  📝 Paste Text
+                </Typography>
+                <TextField
+                  fullWidth
+                  multiline
+                  rows={6}
+                  label="Paste your pitch deck content"
+                  placeholder="Paste your startup pitch deck content here..."
+                  value={textContent}
+                  onChange={(e) => setTextContent(e.target.value)}
+                  sx={{ mb: 2 }}
+                  variant="outlined"
+                  size="small"
+                />
+                
+                <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
+                  Characters: {textContent.length}
+                </Typography>
+
+                {error && (
+                  <Alert severity="error" sx={{ mb: 1, fontSize: '0.75rem' }}>
+                    {error}
+                  </Alert>
+                )}
+
+                {success && (
+                  <Alert severity="success" sx={{ mb: 1, fontSize: '0.75rem' }}>
+                    {success}
+                  </Alert>
+                )}
+
+                <Button
+                  variant="contained"
+                  onClick={handleQuickUpload}
+                  disabled={!textContent.trim() || loading}
+                  fullWidth
+                  size="small"
+                >
+                  {loading ? 'Uploading...' : 'Upload & Start Q&A'}
+                </Button>
+              </CardContent>
+            </Card>
+          </Grid>
         </Grid>
 
         <Box sx={{ mt: 4, p: 3, bgcolor: 'grey.50', borderRadius: 2 }}>
@@ -130,67 +178,11 @@ function HomePage() {
             How it works:
           </Typography>
           <Typography variant="body2" component="div">
-            1. <strong>Upload:</strong> Upload a text file containing your startup pitch deck<br/>
+            1. <strong>Upload:</strong> Upload a text file or paste content directly<br/>
             2. <strong>Ask:</strong> Ask questions about your pitch deck content<br/>
             3. <strong>Get Answers:</strong> AI will analyze your content and provide relevant answers<br/>
             4. <strong>Review:</strong> View your Q&A history anytime
           </Typography>
-        </Box>
-
-        {/* Quick Text Input Section */}
-        <Box sx={{ mt: 4, p: 3, bgcolor: 'primary.50', borderRadius: 2, border: '2px solid', borderColor: 'primary.main' }}>
-          <Typography variant="h5" gutterBottom color="primary" align="center">
-            🚀 Quick Start - Paste Your Pitch Deck Here
-          </Typography>
-          <Typography variant="body2" color="text.secondary" align="center" sx={{ mb: 3 }}>
-            Or paste your pitch deck content directly below to get started immediately
-          </Typography>
-          
-          <TextField
-            fullWidth
-            multiline
-            rows={8}
-            label="Paste your pitch deck content here"
-            placeholder="Paste your startup pitch deck content here. You can include sections like:&#10;&#10;• Problem Statement&#10;• Solution&#10;• Market Opportunity&#10;• Business Model&#10;• Team&#10;• Financial Projections&#10;• etc."
-            value={textContent}
-            onChange={(e) => setTextContent(e.target.value)}
-            sx={{ mb: 2 }}
-            variant="outlined"
-          />
-          
-          <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
-            Character count: {textContent.length}
-          </Typography>
-
-          {error && (
-            <Alert severity="error" sx={{ mb: 2 }}>
-              {error}
-            </Alert>
-          )}
-
-          {success && (
-            <Alert severity="success" sx={{ mb: 2 }}>
-              {success}
-            </Alert>
-          )}
-
-          <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
-            <Button
-              variant="contained"
-              onClick={handleQuickUpload}
-              disabled={!textContent.trim() || loading}
-              sx={{ minWidth: 150 }}
-            >
-              {loading ? 'Uploading...' : 'Upload & Start Q&A'}
-            </Button>
-            
-            <Button
-              variant="outlined"
-              onClick={() => navigate('/upload')}
-            >
-              Advanced Upload
-            </Button>
-          </Box>
         </Box>
       </Paper>
     </Container>
