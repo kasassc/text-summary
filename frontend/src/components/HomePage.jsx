@@ -60,8 +60,9 @@ function HomePage() {
           </Typography>
         </Box>
 
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={3}>
+        {/* Top Row: Upload and Textbox side by side */}
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          <Grid item xs={12} md={6}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <Upload sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -82,7 +83,56 @@ function HomePage() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={3}>
+          <Grid item xs={12} md={6}>
+            <Card sx={{ height: '100%', border: '2px solid', borderColor: 'primary.main' }}>
+              <CardContent>
+                <Typography variant="h6" color="primary" gutterBottom align="center">
+                  📝 Paste Text
+                </Typography>
+                <TextField
+                  fullWidth
+                  multiline
+                  rows={8}
+                  label="Paste your pitch deck content"
+                  placeholder="Paste your startup pitch deck content here..."
+                  value={textContent}
+                  onChange={(e) => setTextContent(e.target.value)}
+                  sx={{ mb: 2 }}
+                  variant="outlined"
+                />
+                
+                <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
+                  Characters: {textContent.length}
+                </Typography>
+
+                {error && (
+                  <Alert severity="error" sx={{ mb: 1 }}>
+                    {error}
+                  </Alert>
+                )}
+
+                {success && (
+                  <Alert severity="success" sx={{ mb: 1 }}>
+                    {success}
+                  </Alert>
+                )}
+
+                <Button
+                  variant="contained"
+                  onClick={handleQuickUpload}
+                  disabled={!textContent.trim() || loading}
+                  fullWidth
+                >
+                  {loading ? 'Uploading...' : 'Upload & Start Q&A'}
+                </Button>
+              </CardContent>
+            </Card>
+          </Grid>
+        </Grid>
+
+        {/* Bottom Row: Ask Questions and View History */}
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={6}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <QuestionAnswer sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -103,7 +153,7 @@ function HomePage() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={3}>
+          <Grid item xs={12} md={6}>
             <Card sx={{ height: '100%', textAlign: 'center' }}>
               <CardContent>
                 <History sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -119,54 +169,6 @@ function HomePage() {
                   disabled
                 >
                   Upload First
-                </Button>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={3}>
-            <Card sx={{ height: '100%', border: '2px solid', borderColor: 'primary.main' }}>
-              <CardContent>
-                <Typography variant="h6" color="primary" gutterBottom align="center">
-                  📝 Paste Text
-                </Typography>
-                <TextField
-                  fullWidth
-                  multiline
-                  rows={6}
-                  label="Paste your pitch deck content"
-                  placeholder="Paste your startup pitch deck content here..."
-                  value={textContent}
-                  onChange={(e) => setTextContent(e.target.value)}
-                  sx={{ mb: 2 }}
-                  variant="outlined"
-                  size="small"
-                />
-                
-                <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
-                  Characters: {textContent.length}
-                </Typography>
-
-                {error && (
-                  <Alert severity="error" sx={{ mb: 1, fontSize: '0.75rem' }}>
-                    {error}
-                  </Alert>
-                )}
-
-                {success && (
-                  <Alert severity="success" sx={{ mb: 1, fontSize: '0.75rem' }}>
-                    {success}
-                  </Alert>
-                )}
-
-                <Button
-                  variant="contained"
-                  onClick={handleQuickUpload}
-                  disabled={!textContent.trim() || loading}
-                  fullWidth
-                  size="small"
-                >
-                  {loading ? 'Uploading...' : 'Upload & Start Q&A'}
                 </Button>
               </CardContent>
             </Card>
