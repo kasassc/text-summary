@@ -62,7 +62,7 @@ function HomePage() {
 
                 {/* Top Row: Upload and Textbox side by side */}
                 <Grid container spacing={3} sx={{ mb: 3 }}>
-                  <Grid item xs={12} md={4}>
+                  <Grid item xs={12} md={3}>
                     <Card sx={{ height: '100%', textAlign: 'center' }}>
                       <CardContent>
                         <Upload sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
@@ -83,7 +83,7 @@ function HomePage() {
                     </Card>
                   </Grid>
 
-                  <Grid item xs={12} md={8}>
+                  <Grid item xs={12} md={9}>
             <Card sx={{ height: '100%', border: '2px solid', borderColor: 'primary.main' }}>
               <CardContent>
                 <Typography variant="h6" color="primary" gutterBottom align="center">
